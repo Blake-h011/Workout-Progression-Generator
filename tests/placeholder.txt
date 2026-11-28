@@ -1,1 +1,0 @@
-This file is a placeholder to make the tests folder visible on Github
