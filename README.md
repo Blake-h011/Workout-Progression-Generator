@@ -15,14 +15,72 @@ Takes user input such as a goal weight that the user wants to perform for a one 
 ## Tech Stack
 
 - **Language:** Java
-- **Libraries:** LocalDate, BufferedReader, PrintWriter, FileOutputStream, SpringValidation, SpringBoot
+- **Libraries:** LocalDate, PrintWriter, FileOutputStream, ArrayList
 - **External tools:** IntelliJ Idea
 
 ## Roadmap
 
-- [ ] Create front end
-- [ ] Automatically adjust programming based on missed days / failure to achieve daily weight
-- [ ] Implement de-load weeks
+- [x] Create and store user input for the various variables
+- [x] Create method to calculate the weight increase needed per day based on user input
+- [x]  Work with the method to display the goal weight one rep max for each day in the terminal
+- [x]  Add rest days through user input and condition checking for multiple consecutive days
+- [x]  Generate the final plan and store it in a text file
+- [x]  Write tests
+
+## Setup
+
+### Requirements
+- **Git**
+- **JDK 25 or newer**
+
+### Clone the repository
+```
+git clone https://github.com/Blake-h011/Workout-Progression-Generator.git
+cd Workout-Progression-Generator
+```
+
+### Compile and run
+From the project's source folder
+```
+javac *.java
+java main
+```
+
+### Using the program
+The program asks for five values:
+
+| Prompt | Meaning |
+|---|---|
+| Current max | Your current one-rep max |
+| Goal max | The one-rep max you want to reach |
+| Start date | `yyyy-mm-dd`, or press Enter for today |
+| End date | `yyyy-mm-dd` |
+| Max consecutive workout days | A rest day is inserted after this many workout days in a row |
+
+### Example run
+```
+Enter your current max:
+100
+Enter your goal max:
+140
+Starting date (yyyy-mm-dd), or press Enter for today:
+2026-11-21
+Ending date (yyyy-mm-dd):
+2026-11-27
+Max consecutive workout days:
+2
+
+2026-11-21: 100.0
+2026-11-22: 110.0
+2026-11-23: Rest
+2026-11-24: 120.0
+2026-11-25: 130.0
+2026-11-26: Rest
+2026-11-27: 140.0
+```
+
+## Demo
+
 
 ## Author
 
