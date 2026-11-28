@@ -3,6 +3,10 @@
 import java.time.LocalDate;
 
 public class Planner {
+
+    private static final int DELOAD_EVERY_N_WEEKS = 4;
+    private static final double DELOAD_FACTOR = 0.9;
+
     public static double[] calculateOneRepMaxes(WorkoutPlan input) {
         double currentWeight = input.getCurrentMax();
         double goalWeight = input.getGoalMax();
@@ -36,7 +40,15 @@ public class Planner {
                 plan.addDay(new WorkoutDay(0.0, true, date));
             }
             else {
-                plan.addDay(new WorkoutDay(weights[nextWeight], false, date));
+                double weight = weights[nextWeight];
+                boolean isLastSession = (nextWeight == weights.length - 1);
+                boolean deload = plan.isDeloadEnabled() && isDeloadWeek(i) && !isLastSession;
+
+                if (deload) {
+                    weight = roundToStep(weight * DELOAD_FACTOR);
+                }
+
+                plan.addDay(new WorkoutDay(weight, false, date, deload));
                 nextWeight++;
             }
         }
@@ -67,5 +79,15 @@ public class Planner {
             }
         }
         return count;
+    }
+
+    public static boolean isDeloadWeek(int dayIndex) {
+        int week = dayIndex / 7;
+        int weekNumber = week + 1;
+
+        if (weekNumber % DELOAD_EVERY_N_WEEKS == 0) {
+            return true;
+        }
+        return false;
     }
 }

@@ -67,7 +67,11 @@ public static void main(String[] args) {
             IO.println("Enter a valid number");
         }
     }
+
+    String deload = IO.readln("Include a deload week every four weeks? (y/n)\n");
     WorkoutPlan plan = new WorkoutPlan(currentMax, goalMax, startDate, endDate, maxDays);
+    deload = deload.toLowerCase();
+    plan.setDeloadEnabled(deload.equals("y"));
     Planner.buildSchedule(plan);
 
     try (PrintWriter pw = new PrintWriter(new FileOutputStream("plan.txt"))) {

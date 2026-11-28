@@ -11,6 +11,7 @@ public class WorkoutPlan {
     private LocalDate endDate;
     private int maxDays;
     private ArrayList<WorkoutDay> schedule = new ArrayList<>();
+    private boolean deloadEnabled = false;
 
     public WorkoutPlan(double currentMax, double goalMax, LocalDate startDate,
                        LocalDate endDate, int maxDays) {
@@ -63,5 +64,13 @@ public class WorkoutPlan {
 
     public void addDay(WorkoutDay day) {
         schedule.add(day);
+    }
+
+    public boolean isDeloadEnabled() {
+        return this.deloadEnabled;
+    }
+
+    public void setDeloadEnabled(boolean deloadEnabled) {
+        this.deloadEnabled = deloadEnabled;
     }
 }

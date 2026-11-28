@@ -62,4 +62,17 @@ public class PlannerTests {
         assertEquals(28, schedule.size());
         assertEquals(150.0, schedule.get(27).getDailyMax());
     }
+    @Test
+    public void testDeloadWorksProperly() {
+        plan = new WorkoutPlan(100, 150, LocalDate.of(2026, 11, 1),
+                LocalDate.of(2026, 11, 28), 7);
+        plan.setDeloadEnabled(true);
+        Planner.buildSchedule(plan);
+        ArrayList<WorkoutDay> s = plan.getSchedule();
+
+        assertFalse(s.get(20).isDeload());
+        assertTrue(s.get(21).isDeload());
+        assertTrue(s.get(21).getDailyMax() < s.get(20).getDailyMax());
+        assertEquals(150.0, s.get(27).getDailyMax());
+    }
 }
