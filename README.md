@@ -26,6 +26,7 @@ Takes user input such as a goal weight that the user wants to perform for a one 
 - [x]  Add rest days through user input and condition checking for multiple consecutive days
 - [x]  Generate the final plan and store it in a text file
 - [x]  Write tests
+- [x] Add de-load weeks at 90% of that day's max (scheduled addition)
 
 ## Setup
 
@@ -47,7 +48,7 @@ java main
 ```
 
 ### Using the program
-The program asks for five values:
+The program asks for six values:
 
 | Prompt | Meaning |
 |---|---|
@@ -56,6 +57,7 @@ The program asks for five values:
 | Start date | `yyyy-mm-dd`, or press Enter for today |
 | End date | `yyyy-mm-dd` |
 | Max consecutive workout days | A rest day is inserted after this many workout days in a row |
+| Include a deload week every four weeks? (y/n) | Enter `y` to make every 4th week a deload week. Workout days that week are planned at 90% of their normal weight. Any other answer turns deloads off. |
 
 ### Example run
 ```
@@ -69,6 +71,8 @@ Ending date (yyyy-mm-dd):
 2026-11-27
 Max consecutive workout days:
 2
+Include a deload week every four weeks? (y/n)
+n
 
 2026-11-21: 100.0
 2026-11-22: 110.0
