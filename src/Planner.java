@@ -1,12 +1,22 @@
-//TODO: Javadoc
+/**
+ * Planner
+ *
+ * Serves as the class that does all the calculations
+ * necessary to create the plan. Provides methods to calculate
+ * the daily maxes, round the weights, mark rest days, build the schedule, etc.
+ *
+ * @author Blake Hall
+ * @version 11/28/2026
+ */
 
 import java.time.LocalDate;
 
 public class Planner {
 
-    private static final int DELOAD_EVERY_N_WEEKS = 4;
-    private static final double DELOAD_FACTOR = 0.9;
+    private static final int DELOAD_EVERY_N_WEEKS = 4;  // The number of weeks before a deload
+    private static final double DELOAD_FACTOR = 0.9;  // The factor to decrease weight for a deload week
 
+    // This method takes a workout plan as input, calculates, and stores the daily maxes for the given plan
     public static double[] calculateOneRepMaxes(WorkoutPlan input) {
         double currentWeight = input.getCurrentMax();
         double goalWeight = input.getGoalMax();
@@ -23,11 +33,14 @@ public class Planner {
         return maxes;
     }
 
+    // This method takes an input weight and rounds it to a given increment.
+    // If the input weight is 186 and the current rounding step is 2.5, it will round to 185
     static final double roundingStep = 2.5;
     public static double roundToStep(double weight) {
         return Math.round(weight / roundingStep) * roundingStep;
     }
 
+    // Takes a workout plan input, checks which days are rest days, if it's a deload week, and fills the array with workout days
     public static void buildSchedule(WorkoutPlan plan) {
         double[] weights = calculateOneRepMaxes(plan);
         boolean[] restDays = markRestDays(plan);
@@ -54,6 +67,7 @@ public class Planner {
         }
     }
 
+    // Takes an input of a workout plan and generates a boolean array with true designating rest days
     public static boolean[] markRestDays(WorkoutPlan input) {
         boolean[] restDays = new boolean[input.getTotalDays()];
         int consecutive = 0;
@@ -71,6 +85,7 @@ public class Planner {
         return restDays;
     }
 
+    // Returns the number of sessions that are not rest days
     public static int getNumSessions(boolean[] restDays) {
         int count = 0;
         for (int i = 0; i < restDays.length; i++) {
@@ -81,6 +96,7 @@ public class Planner {
         return count;
     }
 
+    // Takes an index, converts it into which week the plan is on and checks if it's a deload week
     public static boolean isDeloadWeek(int dayIndex) {
         int week = dayIndex / 7;
         int weekNumber = week + 1;

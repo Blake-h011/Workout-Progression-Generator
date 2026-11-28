@@ -1,6 +1,16 @@
 import java.time.LocalDate;
 
-//TODO: Javadoc
+/**
+ * Workout Day
+ *
+ * Functions as individual days in the workout plan.
+ * Contains information like that day's max, date, whether
+ * it's a rest day, etc. Contains the toString method to
+ * organize the plan
+ *
+ * @author Blake Hall
+ * @version 11/28/2026
+ */
 
 public class WorkoutDay {
     private double dailyMax;

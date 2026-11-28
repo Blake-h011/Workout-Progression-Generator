@@ -1,7 +1,17 @@
 import java.io.PrintWriter;
 import java.io.FileOutputStream;
 
-//TODO: Javadoc, write tests
+/**
+ * Main
+ *
+ * Takes input from the user involving their current max,
+ * goal max, start date, end date, number of days before rest, and
+ * whether they want a deload week. Calls the needed calculations
+ * and stores the output in a text file
+ *
+ * @author Blake Hall
+ * @version 11/28/2026
+ */
 
 public static void main(String[] args) {
     double currentMax = 0.0;

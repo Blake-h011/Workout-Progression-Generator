@@ -2,7 +2,17 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.time.temporal.ChronoUnit;
 
-//TODO: Javadoc
+/**
+ * Workout Plan
+ *
+ * Serves as a class that stores individual workout days
+ * as well as the input information from main in one object.
+ * Has the ability to get the data the user entered, get the
+ * schedule, etc.
+ *
+ * @author Blake Hall
+ * @version 11/28/2026
+ */
 
 public class WorkoutPlan {
     private double currentMax;
@@ -58,6 +68,7 @@ public class WorkoutPlan {
         return this.schedule;
     }
 
+    // Gets the number of days between the start and end date. Better than LocalDate for handling across months
     public int getTotalDays() {
         return (int) ChronoUnit.DAYS.between(getStartDate(), getEndDate()) + 1;
     }
