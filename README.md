@@ -8,7 +8,7 @@ Reaching a specific strength goal or target weight on an exercise can often be d
 
 ## How It Works
 
-Takes user input such as a goal weight that the user wants to perform for a one rep max, their current one rep max, the date they want to achieve the goal, and the current date. The program will then output a structured program to slowly build strength progression to achieve the desired one rep max on the desired day, factoring in rest and failed lifts.
+Takes user input such as a goal weight that the user wants to perform for a one rep max, their current one rep max, the date they want to achieve the goal, the current date, and the maximum number of days they want to workout before rest. The program will then output a structured program to slowly build strength progression to achieve the desired one rep max on the desired day, factoring in rest.
 
 ![System diagram](docs/flowchart.png)
 
